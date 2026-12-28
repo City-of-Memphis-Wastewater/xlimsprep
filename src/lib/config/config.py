@@ -1,7 +1,7 @@
 import toml
 from pathlib import Path
 
-from .context import CONFIG_DIR
+from ..environment.context import CONFIG_DIR
 
 
 EXAMPLE_SKIP_LIST = '''\

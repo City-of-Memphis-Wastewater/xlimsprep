@@ -4,25 +4,27 @@ Created: 03 June 2025
 Author: George Clayton Bennett
 
 Purpose:
-Import data from X-Lims export for
-    - Primary clarifier
-    - Other
+Import data from X-Lims, then export aggregated CSV files and PNG plots.
 Sanitize Data 
 Plot data
 Export sanitized data to 
 """
 
-from .importer import import_csv_to_pd_df
-from .helpers import get_csv_filepaths_in_imports
-from .helpers import convert_filename_to_title
-from .helpers import convert_csv_import_path_to_png_export_path
-from .helpers import convert_csv_import_filepath_to_csv_export_filepath
-from .sanitizer import convert_xlims_data_to_columns
-from .sanitizer import compare_columns
-from .sanitizer import check_for_diversity_in_parameter_units_dictionary
-from .exporter import export_sanitized
-from .plotter import plot_sanitized
-from .env_backup import backup_env_file
+from .lib.data.importer import import_csv_to_pd_df
+from .lib.helpers.helpers import (
+    get_csv_filepaths_in_imports,
+    convert_filename_to_title,
+    convert_csv_import_path_to_png_export_path,
+    convert_csv_import_filepath_to_csv_export_filepath
+)
+from .lib.data.sanitizer import (
+    convert_xlims_data_to_columns,
+    compare_columns,
+    check_for_diversity_in_parameter_units_dictionary
+)
+from .lib.data.exporter import export_sanitized
+from .lib.plotting.plotter import plot_sanitized
+from .lib.environment.env_backup import backup_env_file
 
 def main():
     

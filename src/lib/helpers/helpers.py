@@ -1,7 +1,7 @@
 import inspect
 from pathlib import Path
 
-from .context import IMPORT_DIR, EXPORT_DIR
+from ..environment.context import IMPORT_DIR, EXPORT_DIR
 
 def get_csv_filepaths_in_imports() -> list[Path]:
     return sorted(

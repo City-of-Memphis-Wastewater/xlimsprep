@@ -10,7 +10,7 @@ from matplotlib import pyplot as plt
 import pandas as pd
 from pathlib import Path
 
-from .config import get_skip_list_from_exclude_parameters_toml
+from ..config.config import get_skip_list_from_exclude_parameters_toml
 
 def plot_sanitized(df, tag, units, png_filepath):
     skip_list = get_skip_list_from_exclude_parameters_toml()

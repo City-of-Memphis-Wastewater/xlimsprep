@@ -2,11 +2,11 @@ import shutil
 import time
 from pathlib import Path
 
-from .context import ENV_BACKUPS_DIR
+from ..environment.context import ENV_BACKUPS_DIR
 
 
 def backup_env_file() -> Path | None:
-    env_path = Path(__file__).resolve().parent.parent / ".env"
+    env_path = Path.cwd() / ".env"
 
     if not env_path.is_file():
         print(f"Environment file not found: {env_path}")
