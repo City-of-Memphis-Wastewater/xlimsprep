@@ -3,6 +3,8 @@ import subprocess
 from pathlib import Path
 import platform
 
+from .context import EXPORT_DIR
+
 def open_first_image_in_folder(folder_path):
     p = Path(folder_path)
     # Image extensions to consider
@@ -35,4 +37,4 @@ def open_file_cross_platform(filepath):
         subprocess.run(['xdg-open', filepath])
 
 if __name__ == "__main__":
-    open_first_image_in_folder('exports')
+    open_first_image_in_folder(EXPORT_DIR)
