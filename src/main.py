@@ -22,7 +22,6 @@ from src.sanitizer import compare_columns
 from src.sanitizer import check_for_diversity_in_parameter_units_dictionary
 from src.exporter import export_sanitized
 from src.plotter import plot_sanitized
-from src.exporter import export_sanitized
 
 def main():
     
