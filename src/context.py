@@ -10,6 +10,7 @@ APP_DIR = Path.home() / ".xlimsprep"
 
 IMPORTS_DIR = APP_DIR / "imports"
 EXPORTS_DIR = APP_DIR / "exports"
+CONFIGS_DIR = APP_DIR / "configs"
 
 IMPORT_DIR_DEFAULT = IMPORTS_DIR / "default"
 EXPORT_DIR_DEFAULT = EXPORTS_DIR / "default"

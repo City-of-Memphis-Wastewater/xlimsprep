@@ -1,5 +1,6 @@
 import toml
 from pathlib import Path
+from .context import CONFIGS_DIR
 
 def get_skip_list_from_exclude_parameters_toml():
     config_path = Path(__file__).parent / ".." / "configs" / "exclude_parameters.toml"
