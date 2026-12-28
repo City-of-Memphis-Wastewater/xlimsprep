@@ -1,5 +1,11 @@
 skip_parameters = [
   "% Solids (Generated Monthly-MOR)",
+  "4,4'-DDD (mg/L)",
+  "4,4'-DDE (mg/L)",
+  "4,4'-DDT (mg/L)",
+  "Aldrin (mg/L)",
+  "Benzidine (mg/L)",
+  "Chlordane (tech) (mg/L)",
   "Qty Wet Sludge Disposed",
   "Qty Wet Sludge Generated",
   "Volatile Solids Reduction Waste Sludge to Disposal",
