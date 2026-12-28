@@ -1,24 +1,42 @@
 import toml
-import sys
 from pathlib import Path
+
 from .context import CONFIG_DIR
 
-def get_skip_list_from_exclude_parameters_toml():
-    config_path = CONFIG_DIR / "exclude_parameters.toml"
-    if not Path(config_path).exists():
-        print(f"Config file path not found: {config_path}")
-        #sys.exit(0)
-        return []
-    config = toml.load(config_path.resolve())
-    skip_list = config["skip_parameters"]
-    return skip_list
 
-def config_show_parameter_list():
-    config_path = CONFIG_DIR / "show_parameter_lists.toml"
-    if not Path(config_path).exists():
-        print(f"Config file path not found: {config_path}")
-        #sys.exit(0)
-        return []
-    config = toml.load(config_path.resolve())
-    show_parameter_lists = bool(config["show_parameter_lists"])
-    return show_parameter_lists
+EXAMPLE_SKIP_LIST = '''\
+skip_parameters = [
+    "EXAMPLE WITHOUT UNIT"
+]
+'''
+
+EXAMPLE_SHOW_PARAMETER = """\
+show_parameter_lists = false
+"""
+
+
+def load_or_create_config(filename: str, example: str) -> dict:
+    config_path = CONFIG_DIR / filename
+
+    if not config_path.is_file():
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        config_path.write_text(example, encoding="utf-8")
+        print(f"Created config file: {config_path}")
+
+    return toml.load(config_path)
+
+
+def get_skip_list_from_exclude_parameters_toml() -> list[str]:
+    config = load_or_create_config(
+        "exclude_parameters.toml",
+        EXAMPLE_SKIP_LIST,
+    )
+    return config["skip_parameters"]
+
+
+def config_show_parameter_list() -> bool:
+    config = load_or_create_config(
+        "show_parameter_lists.toml",
+        EXAMPLE_SHOW_PARAMETER,
+    )
+    return config["show_parameter_lists"]
