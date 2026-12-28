@@ -10,8 +10,6 @@ def convert_xlims_data_to_columns(df_xlims):
     
     # Create dictionary of unique parameters and units
     parameter_units_dictionary = make_dict_of_unique_parameters_with_respective_units(df_xlims)
-    #print("df_sanitized = ")
-    #pprint(df_sanitized)
     print("parameter_units_dictionary = ")
     pprint(parameter_units_dictionary)
     if config_show_parameter_list():
@@ -59,13 +57,7 @@ def check_for_diversity_in_parameter_units_dictionary(dict_agg,dict_i):
         return dict_i
     
     dict_i_clean = does_dictionary_i_have_redundant_keypairs_that_disagree_with_aggregate_dict(dict_agg,dict_i)
-    #print("dict_i_clean = ")
-    #pprint(dict_i_clean)
-    #print("dict_agg = ")
-    #pprint(dict_agg)
     dict_agg.update(dict_i_clean)
-    #print('list_agg')
-    #pprint(list(dict_agg.keys()))
     return dict_agg
 
 def does_dictionary_i_have_redundant_keypairs_that_disagree_with_aggregate_dict(
