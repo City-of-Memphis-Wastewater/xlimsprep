@@ -23,8 +23,8 @@ Let's use pandas to get this CSV into **wide format**, with a column for each pa
 
 # Configuration:
 
-- Edit /configs/exclude_parameters.toml to control which variables are shown (and not) in the PNG export charts, by commenting the ones you want to see.
-- To print easy copy-and-paste variable lists from each file, edit /configs/show_parameter_lists.toml, so that ```show_parameter_lists = true```; The default is false, as in ```show_parameter_lists = false```.
+- Edit the relevant `exclude_parameters.toml` to control which variables are shown (and not) in the PNG export charts, by commenting the ones you want to see.
+- To print easy copy-and-paste variable lists from each file, edit the relevant `show_parameter_lists.toml`, so that ```show_parameter_lists = true```; The default is false, as in ```show_parameter_lists = false```.
 
 
 # Quick Start
@@ -67,7 +67,7 @@ The list is of items that will be suppressed.
 So, if you prevent an item from being in the list by commenting it out, it will be kept in the plots.
 
 ```
-cat .\configs\exclude_variables.toml
+cat ~/.xlimsprep/configs/default/exclude_parameters.toml
 ```
 
 Okay, good luck.
@@ -91,20 +91,10 @@ uv run --no-sync python -m src.view
 uv run --no-sync python -m src.lib.plotting.webplotter
 ```
 
-# Future Work
-- Migrate configs to a dworshak-config paradigm
-- Migrate exports to an add data directory.
+# App Data Directory
 
-# Design Implications
-
-- Import and export files have not been added to the .gitignore, so that users will be able to test the software with useful files.
-- To run your own new files, add them to the /imports/ directory. 
-- You can delete existing files in the /imports/ and /exports/ directories, if you would like.
-- To run your own CSV files exported from X-LIMS, you may paste them into the /imports/ folder, with any file naming convention that you like. 
-- It is expected that 3 lines will be skipped in the imported CSV files, though this can be changed in /src/importer.py in the skip_rows value assigned in the pd.read_csv funtion.
-- The keys (column names) that are relied upon in data sanitization are "SampledDate","Parameter", and "SWPPRCalc". You could change these if you wanted, to suit your raw data.
-- You'll need to edit the TOML parameters in /configs/ to be useful to your specific files.
-- Files in the /exports/ directory will be overwritten with easy run of src.main, if they are assigned an existing filename.
+Use the `.env` file in root to specify import and export directories in the `~/.xlimsprep/` application directory.
+This directory will be generated if it does not exist.
 
 # Maintenance goals:
 
@@ -114,7 +104,5 @@ These are currently:
 	- numeric data: "SWPPRCalc"
 	- mixed parameter labels: "Parameter
 - Add configuration TOML file in /configs/ for controlling the skip row value for data frame CSV import.
-- Add /src/wipe.py file for wiping exisiting example data in /imports/, /exports/, and /page/.
-- Drive the contents in /page/ based on export when running /src/main.py. Currently /page/ is built manually.
 
 These above goals will modularize the code to be useful for sanitizing data (into a wide format) beyond X-LIMS downloads.
