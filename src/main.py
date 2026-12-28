@@ -36,7 +36,10 @@ from .lib.environment.bootstrap import (
 def main():
     initialize_env_file(ENV_PATH, ENV_TEMPLATE_PATH)
     import_csv_list = get_csv_filepaths_in_imports()
-    print(f"csv file count = {len(import_csv_list)} in {IMPORT_DIR}")
+    len_import_csv_list = len(import_csv_list)
+    print(f"csv file count = {len_import_csv_list} in {IMPORT_DIR}")
+    if len_import_csv_list == 0:
+        return
 
     # Import data from xlims export files (manually prepared)
     parameter_units_dictionary_aggregate = {}
