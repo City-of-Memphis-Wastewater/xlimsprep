@@ -25,9 +25,16 @@ from .lib.data.sanitizer import (
 from .lib.data.exporter import export_sanitized
 from .lib.plotting.plotter import plot_sanitized
 from .lib.environment.env_backup import backup_env_file
+from .lib.environment.bootstrap import (
+    initialize_env_file
+    ROOT_DIR
+    ENV_PATH
+    ENV_TEMPLATE_PATH
+)
 
 def main():
-    
+    initialize_env_file(ENV_PATH, ENV_TEMPLATE_PATH)
+
     #print(f"get_csv_filepaths_in_imports() = {get_csv_filepaths_in_imports()}")
     print(f"csv file count = {len(get_csv_filepaths_in_imports())}")
 
