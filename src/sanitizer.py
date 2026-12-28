@@ -1,7 +1,7 @@
 import pandas as pd
 from pprint import pprint
 
-from src.config import config_show_parameter_list
+from .config import config_show_parameter_list
 
 def convert_xlims_data_to_columns(df_xlims):
 
