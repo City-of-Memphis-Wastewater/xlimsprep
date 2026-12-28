@@ -8,9 +8,7 @@ from ..config.config import config_show_parameter_list
 def convert_xlims_data_to_columns(df_xlims):
 
     # Pivot the DataFrame so each parameter becomes a column
-    df_sanitized = transform_df(
-        df_xlims
-    )
+    df_sanitized = transform_df(df_xlims)
 
     # Create dictionary of unique parameters and units
     parameter_units_dictionary = make_dict_of_unique_parameters_with_respective_units(df_xlims)
@@ -121,7 +119,7 @@ def compare_columns(df, columnA, columnB):
     b = pd.to_numeric(df[columnB], errors="coerce")
 
     # Compare with NaN-aware inequality
-    mask = (a != b) & ~(a.isna() & b.isna())
+    mask = (a != b) & ~(pd.isna(a) & pd.isna(b))
 
     if mask.any():
         print("❌ Mismatched rows:")
