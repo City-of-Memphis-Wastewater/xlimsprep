@@ -82,16 +82,13 @@ pkg install python-numpy
 pkg install python-pillow
 pkg install matplotlib
 
-# Termux User Repository
-pkg install tur-repo
-pkg update
-
 # Additional scientific/data packages
 uv venv --system-site-packages .venv
 source .venv/bin/activate
 python -m pip install pandas toml plotly dworshak-env
 uv run --no-sync python -m src.main
 uv run --no-sync python -m src.view
+uv run --no-sync python -m src.lib.plotting.webplotter
 ```
 
 # Future Work
