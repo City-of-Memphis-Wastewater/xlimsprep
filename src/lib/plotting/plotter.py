@@ -8,7 +8,7 @@ Plot data
 """
 
 import pandas as pd
-from matplotlib import pyplot as plt
+from matplotlib import pyplot as plt  # pyright: ignore[reportMissingImports]
 
 from ..config.config import get_skip_list_from_exclude_parameters_toml
 

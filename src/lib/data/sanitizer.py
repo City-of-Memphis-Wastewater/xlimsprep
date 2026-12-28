@@ -115,11 +115,11 @@ def compare_columns(df, columnA, columnB):
         return
 
     # Convert to numeric (safe), forcing errors to NaN
-    a = pd.to_numeric(df[columnA], errors="coerce")
-    b = pd.to_numeric(df[columnB], errors="coerce")
+    a = pd.Series(pd.to_numeric(df[columnA], errors="coerce"), index=df.index)
+    b = pd.Series(pd.to_numeric(df[columnB], errors="coerce"), index=df.index)
 
-    # Compare with NaN-aware inequality
-    mask = (a != b) & ~(pd.isna(a) & pd.isna(b))
+    # Compare values, treating two missing values as equal.
+    mask = a.ne(b) & ~(a.isna() & b.isna())
 
     if mask.any():
         print("❌ Mismatched rows:")
