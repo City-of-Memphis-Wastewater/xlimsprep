@@ -1,9 +1,8 @@
 #!/bin/bash
-cat main.sh
-python -m venv .venv 
-source .venv/bin/activate # linux
-pip install -r requirements.txt
-python -m src.main
-python -m src.view
-python -m src.xplor
-deactivate
+set -e
+
+# uv sync # --system-site-packages .venv
+
+uv run python -m src.main
+uv run python -m src.view
+uv run python -m src.xplor
