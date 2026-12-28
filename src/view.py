@@ -3,7 +3,7 @@ import subprocess
 from pathlib import Path
 import platform
 
-from .context import EXPORT_DIR
+from .lib.environment.context import EXPORT_DIR
 
 def open_first_image_in_folder(folder_path):
     p = Path(folder_path)
