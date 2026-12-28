@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import toml
 
 from ..environment.context import CONFIG_DIR
