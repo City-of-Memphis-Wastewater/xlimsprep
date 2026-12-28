@@ -1,4 +1,5 @@
 from pprint import pprint
+
 import pandas as pd
 
 from ..config.config import config_show_parameter_list
@@ -106,7 +107,7 @@ def compare_columns(df, columnA, columnB):
         columnA (str): Name of the first column.
         columnB (str): Name of the second column.
     """
-    #import numpy as np
+    # import numpy as np
 
     # Ensure columns exist
     if columnA not in df.columns or columnB not in df.columns:
