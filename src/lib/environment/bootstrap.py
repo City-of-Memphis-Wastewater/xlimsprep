@@ -1,11 +1,6 @@
 import shutil
 from pathlib import Path
 
-
-from pathlib import Path
-
-from .bootstrap import initialize_env_file
-
 ROOT_DIR = Path(__file__).resolve().parents[3]
 ENV_PATH = ROOT_DIR / ".env"
 ENV_TEMPLATE_PATH = Path(__file__).parent / ".env-default"

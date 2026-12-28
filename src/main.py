@@ -24,23 +24,23 @@ from .lib.data.sanitizer import (
 )
 from .lib.data.exporter import export_sanitized
 from .lib.plotting.plotter import plot_sanitized
+from .lib.environment.context import IMPORT_DIR
 from .lib.environment.env_backup import backup_env_file
 from .lib.environment.bootstrap import (
-    initialize_env_file
-    ROOT_DIR
-    ENV_PATH
+    initialize_env_file,
+    ROOT_DIR,
+    ENV_PATH,
     ENV_TEMPLATE_PATH
 )
 
 def main():
     initialize_env_file(ENV_PATH, ENV_TEMPLATE_PATH)
-
-    #print(f"get_csv_filepaths_in_imports() = {get_csv_filepaths_in_imports()}")
-    print(f"csv file count = {len(get_csv_filepaths_in_imports())}")
+    import_csv_list = get_csv_filepaths_in_imports()
+    print(f"csv file count = {len(import_csv_list)} in {IMPORT_DIR}")
 
     # Import data from xlims export files (manually prepared)
     parameter_units_dictionary_aggregate = {}
-    for csv_filepath in get_csv_filepaths_in_imports():
+    for csv_filepath in import_csv_list:
         print(f"csv_filepath = {csv_filepath.name}")
         df_xlims_i = import_csv_to_pd_df(csv_filepath = csv_filepath)
         #print(f"df_xlims_i = {df_xlims_i}")
