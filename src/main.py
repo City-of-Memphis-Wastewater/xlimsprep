@@ -17,7 +17,7 @@ from .lib.data.sanitizer import (
     compare_columns,
     convert_xlims_data_to_columns,
 )
-from .lib.environment.bootstrap import ENV_PATH, ENV_TEMPLATE_PATH, ROOT_DIR, initialize_env_file
+from .lib.environment.bootstrap import ENV_PATH, ENV_TEMPLATE_PATH, initialize_env_file
 from .lib.environment.context import IMPORT_DIR
 from .lib.environment.env_backup import backup_env_file
 from .lib.helpers.helpers import (
