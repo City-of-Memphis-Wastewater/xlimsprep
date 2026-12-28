@@ -2,15 +2,18 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 
-EXPORTS_DIR = Path("exports")
-OUTPUT_DIR = Path("webpage/graphs")
-INDEX_PATH = Path("webpage/index.html")
+from ..environment.context import APP_DIR, EXPORT_DIR
+
+WEBPAGE_EXPORT_DIR = APP_DIR / "webpage"
+
+OUTPUT_DIR = WEBPAGE_EXPORT_DIR / "graphs"
+INDEX_PATH = WEBPAGE_EXPORT_DIR / "index.html"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 html_links = []
 
-for csv_file in EXPORTS_DIR.glob("*.csv"):
+for csv_file in EXPORT_DIR.glob("*.csv"):
     df = pd.read_csv(csv_file)
     df = df.set_index(['SampledDate'])
 
