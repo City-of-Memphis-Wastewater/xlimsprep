@@ -36,6 +36,8 @@ def generate_website():
             f'<li><a href="graphs/{html_filename}" target="_blank">{display_name}</a></li>'
         )
 
+    html_links_string = "\n    ".join(html_links)
+
     # Write the index.html
     index_html = f"""<!DOCTYPE html>
     <html lang="en">
@@ -47,7 +49,7 @@ def generate_website():
     <body>
       <h1>Graphs</h1>
       <ul>
-        {'\n    '.join(html_links)}
+        {html_links_string}
       </ul>
     </body>
     </html>
