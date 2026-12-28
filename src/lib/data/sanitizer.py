@@ -8,7 +8,7 @@ from ..config.config import config_show_parameter_list
 def convert_xlims_data_to_columns(df_xlims):
 
     # Pivot the DataFrame so each parameter becomes a column
-    df_sanitized = convert_df_single_parameter_column_and_multiple_date_rows_to_multiple_paramter_columns_and_one_row_per_date(
+    df_sanitized = transform_df(
         df_xlims
     )
 
@@ -22,11 +22,13 @@ def convert_xlims_data_to_columns(df_xlims):
     return df_sanitized, parameter_units_dictionary
 
 
-def convert_df_single_parameter_column_and_multiple_date_rows_to_multiple_paramter_columns_and_one_row_per_date(
+def transform_df(
     df,
 ):
     """
     Pivot a DataFrame with 'SampledDate', 'Parameter', and 'ReportedResult' into a wide format.
+    Formerly called: convert_df_single_parameter_column_and_multiple_date_rows_to_ \
+    multiple_parameter_columns_and_one_row_per_date()
     """
     df = df.copy()
 
@@ -37,7 +39,7 @@ def convert_df_single_parameter_column_and_multiple_date_rows_to_multiple_paramt
     df_wide = df.pivot_table(
         index="SampledDate",
         columns="Parameter",
-        # values="ReportedResult", # sometimes includes '<', which is non numeric ergo an edge case ergo a waste of time
+        # values="ReportedResult", # sometimes includes '<', which is non numeric
         values="SWPPRCalc",
         aggfunc="first",  # or np.mean, depending on needs
     ).reset_index()
