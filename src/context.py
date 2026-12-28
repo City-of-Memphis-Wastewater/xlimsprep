@@ -11,9 +11,11 @@ APP_DIR = Path.home() / ".xlimsprep"
 IMPORTS_DIR = APP_DIR / "imports"
 EXPORTS_DIR = APP_DIR / "exports"
 CONFIGS_DIR = APP_DIR / "configs"
+ENV_BACKUPS_DIR = APP_DIR / "env_backups"
 
 IMPORT_DIR_DEFAULT = IMPORTS_DIR / "default"
 EXPORT_DIR_DEFAULT = EXPORTS_DIR / "default"
+CONFIG_DIR_DEFAULT = CONFIGS_DIR / "default"
 EXPORT_DIR_DATED = EXPORTS_DIR / f"{date.today():%Y%m%d}"
 
 
@@ -94,7 +96,16 @@ EXPORT_DIR = get_directory(
     ),
 )
 
+CONFIG_DIR = get_directory(
+    use_absolute=False,
+    absolute_path=None,
+    parent_dir=CONFIGS_DIR,
+    directory_name=env.get("CONFIG_DIR_NAME"),
+    default_dir=CONFIG_DIR_DEFAULT,
+)
+
 APP_DIR.mkdir(parents=True, exist_ok=True)
 IMPORT_DIR.mkdir(parents=True, exist_ok=True)
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 
