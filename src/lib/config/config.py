@@ -1,14 +1,14 @@
-import toml
 from pathlib import Path
+
+import toml
 
 from ..environment.context import CONFIG_DIR
 
-
-EXAMPLE_SKIP_LIST = '''\
+EXAMPLE_SKIP_LIST = """\
 skip_parameters = [
     "EXAMPLE WITHOUT UNIT"
 ]
-'''
+"""
 
 EXAMPLE_SHOW_PARAMETER = """\
 show_parameter_lists = false

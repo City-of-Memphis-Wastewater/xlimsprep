@@ -8,7 +8,9 @@ Import data from X-Lims export for
     - Primary clarifier
     - Other
 """
+
 import pandas as pd
+
 
 def import_csv_to_pd_df(csv_filepath):
     """
@@ -23,13 +25,15 @@ def import_csv_to_pd_df(csv_filepath):
         pd.DataFrame: DataFrame containing the CSV contents.
     """
     try:
-        df = pd.read_csv(csv_filepath, 
-                         encoding='utf-8', 
-                         parse_dates=True,
-                         delimiter=',',
-                         skiprows=3,
-                        engine='python',  # safer for mixed formatting
-                        on_bad_lines='warn')  # warn on bad rows
+        df = pd.read_csv(
+            csv_filepath,
+            encoding="utf-8",
+            parse_dates=True,
+            delimiter=",",
+            skiprows=3,
+            engine="python",  # safer for mixed formatting
+            on_bad_lines="warn",
+        )  # warn on bad rows
         return df
     except FileNotFoundError:
         print(f"ERROR: File not found: {csv_filepath}")
@@ -37,6 +41,5 @@ def import_csv_to_pd_df(csv_filepath):
         print(f"ERROR parsing CSV file: {e}")
     except Exception as e:
         print(f"Unexpected error reading '{csv_filepath}': {e}")
-    
+
     return pd.DataFrame()  # Return empty DataFrame on failure
-    

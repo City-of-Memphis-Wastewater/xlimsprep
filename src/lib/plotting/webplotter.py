@@ -1,6 +1,7 @@
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
-from pathlib import Path
 
 from ..environment.context import APP_DIR, EXPORT_DIR
 
@@ -13,13 +14,14 @@ WEBPAGE_GRAPHS_DIR.mkdir(parents=True, exist_ok=True)
 
 html_links = []
 
+
 def generate_website():
     for csv_file in EXPORT_DIR.glob("*.csv"):
         df = pd.read_csv(csv_file)
-        df = df.set_index(['SampledDate'])
+        df = df.set_index(["SampledDate"])
 
         # Try to guess what to plot — adjust as needed
-        numeric_cols = df.select_dtypes(include='number').columns
+        numeric_cols = df.select_dtypes(include="number").columns
         if len(numeric_cols) < 2:
             print(f"Skipping {csv_file.name} — not enough numeric columns")
             continue
@@ -28,10 +30,13 @@ def generate_website():
         html_filename = csv_file.stem + ".html"
         html_path = WEBPAGE_GRAPHS_DIR / html_filename
 
-        fig.write_html(html_path, full_html=True, include_plotlyjs='cdn')
+        fig.write_html(html_path, full_html=True, include_plotlyjs="cdn")
 
         # For the index.html
-        html_links.append(f'<li><a href="graphs/{html_filename}" target="_blank">{csv_file.stem.replace("_", " ").title()}</a></li>')
+        display_name = csv_file.stem.replace("_", " ").title()
+        html_links.append(
+            f'<li><a href="graphs/{html_filename}" target="_blank">{display_name}</a></li>'
+        )
 
     # Write the index.html
     index_html = f"""<!DOCTYPE html>
@@ -52,6 +57,7 @@ def generate_website():
 
     WEBPAGE_INDEX_PATH.write_text(index_html)
     print(f"Done generating plots and index.html to {WEBPAGE_EXPORT_DIR}")
+
 
 if __name__ == "__main__":
     generate_website()

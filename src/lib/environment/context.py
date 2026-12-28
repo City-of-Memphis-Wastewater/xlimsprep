@@ -1,4 +1,3 @@
-
 from datetime import date
 from pathlib import Path
 
@@ -60,9 +59,7 @@ def get_directory(
     path = Path(directory_name).expanduser()
 
     if path.is_absolute() or len(path.parts) != 1 or path.name in (".", ".."):
-        raise ValueError(
-            f"Expected a single relative directory name, got: {directory_name!r}"
-        )
+        raise ValueError(f"Expected a single relative directory name, got: {directory_name!r}")
 
     return (parent_dir / path).resolve()
 
@@ -108,4 +105,3 @@ APP_DIR.mkdir(parents=True, exist_ok=True)
 IMPORT_DIR.mkdir(parents=True, exist_ok=True)
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-

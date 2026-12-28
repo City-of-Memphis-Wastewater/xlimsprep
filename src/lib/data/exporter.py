@@ -1,13 +1,14 @@
-'''
+"""
 Title: exporter.py
 Author: George Clayton Bennett
 Created: 03 June 2025
 
 Purpose:
-    Export data to CSV, 
-'''
+    Export data to CSV,
+"""
 
-def export_sanitized(df,csv_export_filepath):
+
+def export_sanitized(df, csv_export_filepath):
     """
     Exports a sanitized DataFrame to a specified CSV file path.
 
@@ -22,4 +23,3 @@ def export_sanitized(df,csv_export_filepath):
 
     df.to_csv(export_path, index=False)
     print(f"Sanitized data exported to {export_path}")
-            

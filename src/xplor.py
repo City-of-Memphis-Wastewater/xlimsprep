@@ -1,7 +1,9 @@
 import tkinter as tk
-from tkinter import ttk
-import pandas as pd
 from pathlib import Path
+from tkinter import ttk
+
+import pandas as pd
+
 
 class CSVViewerApp:
     def __init__(self, root, folder):
@@ -48,7 +50,7 @@ class CSVViewerApp:
         self.root.bind("<Right>", lambda event: self.next_file())
 
         self.load_csv()
-        
+
     def on_tree_hover(self, event):
         region = self.tree.identify_region(event.x, event.y)
         if region == "heading":
@@ -90,7 +92,8 @@ class CSVViewerApp:
     def next_file(self):
         self.index = (self.index + 1) % len(self.csv_files)
         self.load_csv()
-        
+
+
 class ToolTip:
     def __init__(self, widget):
         self.widget = widget
@@ -105,7 +108,14 @@ class ToolTip:
         self.tipwindow = tw = tk.Toplevel(self.widget)
         tw.wm_overrideredirect(True)
         tw.wm_geometry(f"+{x}+{y}")
-        label = tk.Label(tw, text=self.text, background="#ffffe0", relief="solid", borderwidth=1, font=("tahoma", "8", "normal"))
+        label = tk.Label(
+            tw,
+            text=self.text,
+            background="#ffffe0",
+            relief="solid",
+            borderwidth=1,
+            font=("tahoma", 8, "normal"),
+        )
         label.pack()
 
     def hidetip(self):
@@ -113,6 +123,7 @@ class ToolTip:
         self.tipwindow = None
         if tw:
             tw.destroy()
+
 
 if __name__ == "__main__":
     root = tk.Tk()
